@@ -79,8 +79,8 @@ auth is skipped on localhost, so no Access setup needed for local dev.
 ## deploy
 
 ```bash
-cd worker && pnpm wrangler deploy
-cd frontend && pnpm build && pnpm wrangler pages deploy dist
+pnpm deploy:worker
+pnpm deploy:frontend
 ```
 
 point a custom domain to your Pages project and add a workers route for `/api/*` on the same domain — this keeps frontend and API same-origin.
