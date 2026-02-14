@@ -15,5 +15,8 @@ worker/wrangler.toml
 # claude code project docs (contains personal config)
 CLAUDE.md
 
+# build artifacts
+*.tsbuildinfo
+
 # OS
 .DS_Store
