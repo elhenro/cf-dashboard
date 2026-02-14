@@ -1,6 +1,6 @@
 # cf-dashboard
 
-quick self-deployable cloudflare dashboardmonitoring
+quick self-deployable cloudflare dashboard
 
 monitoring for zones, analytics, DNS, security, cache and workers/pages deployments
 
@@ -92,6 +92,7 @@ this dashboard exposes zone analytics, DNS records, security events and deployme
 the worker validates CF Access JWTs on every API request — without a valid token, all endpoints return 401. auth is only skipped on `localhost` for local dev.
 
 make sure to:
+
 - set a strict access policy (email allow-list or identity provider)
 - scope the API token to read-only permissions (see prerequisites)
 - never commit `wrangler.toml` — it contains your account-specific IDs
