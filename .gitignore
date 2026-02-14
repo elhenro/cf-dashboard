@@ -1,0 +1,19 @@
+node_modules/
+dist/
+.wrangler/
+.dev.vars
+.env
+.env.local
+*.log
+
+# wrangler config contains account-specific IDs
+worker/wrangler.toml
+
+# wrangler cache files
+**/.cache/
+
+# claude code project docs (contains personal config)
+CLAUDE.md
+
+# OS
+.DS_Store

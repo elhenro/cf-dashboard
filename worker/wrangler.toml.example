@@ -1,0 +1,20 @@
+name = "cf-dashboard-worker"
+main = "src/index.ts"
+compatibility_date = "2025-01-01"
+
+routes = [
+  { pattern = "your-domain.example.com/api/*", zone_id = "your-zone-id" }
+]
+
+[vars]
+CF_ACCESS_TEAM_DOMAIN = "your-team.cloudflareaccess.com"
+CF_ACCESS_AUD = "your-access-application-aud"
+
+[[kv_namespaces]]
+binding = "CACHE_KV"
+id = "your-kv-namespace-id"
+preview_id = "your-kv-preview-namespace-id"
+
+# secrets (set via `wrangler secret put`):
+# CF_API_TOKEN
+# CF_ACCOUNT_ID
