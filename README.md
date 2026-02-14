@@ -1,6 +1,8 @@
 # cf-dashboard
 
-personal cloudflare dashboard — monitoring for zones, analytics, DNS, security, cache and workers/pages deployments.
+quick self-deployable cloudflare dashboardmonitoring
+
+monitoring for zones, analytics, DNS, security, cache and workers/pages deployments
 
 ![overview](screenshots/overview.png)
 ![deployments](screenshots/deployments.png)
@@ -18,13 +20,16 @@ you need a cloudflare account with:
 1. **at least one zone** (domain) added to your account
 2. **a CF Pages project** — create one in the dashboard or via `wrangler pages project create cf-dashboard`
 3. **a KV namespace** for caching:
+
    ```bash
    wrangler kv namespace create CACHE_KV
    wrangler kv namespace create CACHE_KV --preview
    ```
+
    note the IDs from the output — you'll need them for `wrangler.toml`
 
 4. **an API token** at https://dash.cloudflare.com/profile/api-tokens with these permissions:
+
    - Zone — Zone — Read
    - Zone — Analytics — Read
    - Zone — DNS — Read
@@ -46,12 +51,14 @@ cp worker/wrangler.toml.example worker/wrangler.toml
 ```
 
 fill in `wrangler.toml` with your values:
+
 - `routes` — your domain and zone ID
 - `CF_ACCESS_TEAM_DOMAIN` — your Zero Trust team domain
 - `CF_ACCESS_AUD` — your Access application audience tag
 - `kv_namespaces` — your KV namespace IDs from step 3
 
 then set the worker secrets:
+
 ```bash
 cd worker
 wrangler secret put CF_API_TOKEN    # paste your API token
@@ -77,3 +84,14 @@ cd frontend && pnpm build && pnpm wrangler pages deploy dist
 ```
 
 point a custom domain to your Pages project and add a workers route for `/api/*` on the same domain — this keeps frontend and API same-origin.
+
+## security
+
+this dashboard exposes zone analytics, DNS records, security events and deployment info for your entire account. **do not deploy it without Cloudflare Access in front of it.**
+
+the worker validates CF Access JWTs on every API request — without a valid token, all endpoints return 401. auth is only skipped on `localhost` for local dev.
+
+make sure to:
+- set a strict access policy (email allow-list or identity provider)
+- scope the API token to read-only permissions (see prerequisites)
+- never commit `wrangler.toml` — it contains your account-specific IDs
